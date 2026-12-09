@@ -1,20 +1,448 @@
 
+
 body {
-  background-color: lightpink;
+  background-color: floralwhite;
+  
+
 
 }
 
 .sibling{
-    background-color: lime;
+    background-color: floralwhite;
 }
 
 h1 { 
-  font-size: 50px;
+    text-align: center;
+ 
+  font-size: 15px;
+    color:rosybrown
+}
+img{
+    width: 1200px;
+    border-radius: 50px;
+    /*border: 1px solid red;*/
+}
+
+.page2 img {
+ width:1500px;
 }
 
 
-img{
-    width: 200px;
-    border-radius: 50px;
-    /*border: 1px solid red;*/
+.page3  img {
+  width: 1200px;
+  border-radius: 50px;
+
+  transition: transform 1s ease;
+}
+
+.page3 img:hover {
+   transform: scale(1.2);
+
+  filter: grayscale(0%);
+  /*   border: 1px solid red; */
+}
+  .family-video {
+    display: block;
+    width: 600px;
+    height: auto;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+
+}
+
+
+.opening-page h1 {
+  opacity: 0;
+  animation: openingFade 3s ease forwards;
+}
+
+@keyframes openingFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+/* OPENING PAGE */
+
+body.opening-page {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+/* ROOTS ANIMATION */
+
+#hair-art {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+#hair-art canvas {
+  display: block;
+}
+
+.opening-page canvas {
+  display: block;
+}
+
+/* INTRODUCTORY TEXT */
+
+.opening-page h1 {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  text-align: center;
+  font-size: 40px;
+  font-weight: normal;
+  font-family: Georgia, serif;
+  color: black;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* TATIOLA CUTOUT */
+
+.tati-cutout {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+#hair-art canvas {
+  cursor: pointer;
+}
+
+/* PAGE 2 */
+
+body.page2 {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* IMAGE AND TEXT CONTAINER */
+
+.page2 .image-container {
+    position: relative;
+    width: 100%;
+    margin: auto;
+}
+
+/* INTRODUCTORY TEXT */
+
+.page2 .intro-text {
+    font-size: 30px;
+    font-weight: normal;
+    width: 70%;
+    margin: 30px auto;
+    line-height: 1.5;
+    animation: page2Fade 3s ease forwards;
+}
+
+/* IMAGE */
+
+.page2 .family-image {
+    width: 50%;
+    height: auto;
+    transition: transform 1s ease;
+}
+
+.page2 .family-image:hover {
+    transform: scale(1.05);
+}
+
+/* NEXT PAGE TEXT */
+
+.page2 .next-page {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page2 .next-page h1 {
+    font-size: 28px;
+    font-weight: normal;
+    transition: opacity 0.8s ease;
+}
+
+.page2 .next-page:hover h1 {
+    opacity: 0.5;
+}
+
+/* BACK BUTTON */
+
+.page2 .back-link {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* FADE IN */
+
+@keyframes page2Fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+.page2 .intro-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    z-index: 2;
+}
+
+.page2 .family-image {
+    position: relative;
+    z-index: 1;
+}
+
+/* PAGE 3 */
+
+body.page3 {
+    text-align: center;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.page3 h1 {
+    font-size: 40px;
+    font-weight: normal;
+}
+
+/* CLICKABLE FAMILY IMAGE */
+
+.story-container {
+    width: 80%;
+    min-height: 400px;
+    margin: 30px auto;
+    cursor: pointer;
+}
+
+.story-image {
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    transition: transform 1s ease;
+}
+
+.story-image:hover {
+    transform: scale(1.05);
+}
+
+/* HIDDEN TEXT */
+
+.story-line {
+    display: none;
+    font-size: 28px;
+    line-height: 1.5;
+}
+
+/* REVEALED TEXT */
+
+.story-line.visible {
+    display: block;
+    animation: storyFade 1.5s ease forwards;
+}
+
+@keyframes storyFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* PAGE 4 */
+
+body.page4 {
+    margin: 0;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.page4 h1 {
+    width: 80%;
+    margin: 40px auto;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.page4 .story-image {
+    width: 450px;
+    max-width: 90%;
+    height: auto;
+}
+
+.page4 .story-line {
+    font-size: 28px;
+    width: 80%;
+    margin: 20px auto;
+}
+
+.page4 a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.8s ease;
+}
+
+.page4 a:hover {
+    opacity: 0.5;
+}
+/* PAGE 2 PHOTO STACK */
+
+.page2 .photo-stack {
+    position: relative;
+    width: 500px;
+    max-width: 80vw;
+    height: 60vh;
+    margin: 40px auto;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.page2 .photo-stack img {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    margin: 0 !important;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #fffdf5;
+    box-shadow: 3px 5px 15px #00000040;
+}
+
+.page2 #behind-photo {
+    transform: rotate(5deg);
+    z-index: 1;
+}
+
+.page2 #current-photo {
+    transform: rotate(-3deg);
+    transform-origin: left center;
+    z-index: 2;
+}
+
+.page2 #current-photo.flip-away {
+    animation: flipPhoto 0.6s ease-in-out forwards;
+}
+
+@keyframes flipPhoto {
+    from {
+        transform: rotate(-3deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-120%) rotateY(-70deg) rotate(-25deg);
+        opacity: 0;
+    }
+}
+.page2 .photo-stack img {
+    padding: 5px !important;
+    object-fit: cover;
+}
+.page2 .photo-stack {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+
+.page2 .photo-stack img {
+    background: #fffdf5 !important;
+    padding: 12px 12px 65px 12px !important;
+    box-sizing: border-box;
+    object-fit: cover;
+    border-radius: 0 !important;
+    box-shadow: 3px 5px 12px #00000030 !important;
+    object-position: center;
+}
+.page2 .photo-stack {
+    width: 340px;
+    height: 410px;
+}
+.page2 .left-text,
+.page2 .right-text {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 23%;
+    font-size: 32px;
+    font-weight: normal;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.page2 .left-text {
+    left: 3%;
+}
+
+.page2 .right-text {
+    right: 3%;
+}
+
+.page3 .story-image {
+    width: 500px;
+    max-width: 85%;
+    height: auto;
+    background: #fffdf5;
+    padding: 12px 12px 65px 12px;
+    box-sizing: border-box;
+    border-radius: 0 !important;
+    box-shadow: 4px 6px 15px #00000030;
+    transform: rotate(-3deg);
+    transition: transform 0.8s ease;
+}
+
+.page3 .story-image:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+.page3 .story-line.visible {
+    background: radial-gradient(
+        ellipse at center,
+        #faf0da,
+        #eee1c5,
+        #d5bd94
+    );
+
+    color: #594331;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    padding: 25px;
+    width: 75%;
+    margin: 20px auto;
+    box-shadow: 3px 5px 12px #00000025;
 }

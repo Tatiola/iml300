@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>The Furlough Family</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="page4">
+
+    <h1>
+        We trace our entire FURLOUGH family lineage to two people
+    </h1>
+
+    <div class="story-container" onclick="revealNext(this)">
+
+        <img src="stella1.png" class="story-image" />
+
+        <p class="story-line">
+            Your first line of text.
+        </p>
+
+        <p class="story-line">
+            Your second line of text.
+        </p>
+
+        <p class="story-line">
+            Your third line of text.
+        </p>
+
+    </div>
+
+    <a href="page5.html">continue</a>
+
+    <br>
+
+    <a href="page3.html">go back</a>
+
+    <script>
+        function revealNext(container) {
+
+            const image = container.querySelector(".story-image");
+            const lines = container.querySelectorAll(".story-line");
+
+            let current = Number(container.dataset.current || 0);
+
+            if (current === 0) {
+                image.style.display = "none";
+            }
+
+            if (current < lines.length) {
+                lines[current].classList.add("visible");
+                container.dataset.current = current + 1;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

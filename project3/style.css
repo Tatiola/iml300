@@ -1,0 +1,264 @@
+@font-face {
+    font-family: "Ink Free";
+    src: url("Inkfree.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+body {
+  font-family: "felt-tip-senior", sans-serif;
+font-weight: 400;
+font-style: normal;
+    font-size: 25px;
+}
+
+    
+
+.page3 .image-hover {
+    position: relative;
+    display: inline-block;
+      cursor: pointer;
+}
+
+.page3 .base-image {
+    display: block;
+    width: 100%;
+}
+
+.page3 .overlay-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.page3 .image-hover:hover .overlay-image {
+    opacity: 0.2;
+}
+
+.fade-text {
+    opacity: 0;
+    animation: fadeIn 3s ease forwards;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.line1 {
+  font-family: "railroad-gothic-atf", sans-serif;
+font-weight: 600;
+font-style: normal;
+}
+
+.line2 {
+    animation-delay: 2s;
+}
+
+.line3 {
+    animation-delay: 4s;
+}
+
+.line4 {
+    animation-delay: 6s;
+}
+
+.page2 {
+    text-align: center;
+    background-color: aliceblue;
+}
+.text-link {
+    text-decoration: none;
+    color: black;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.5s ease, transform 0.5s ease;
+}
+
+.text-link:hover {
+    color: white;
+    transform: scale(1.05);
+}
+
+.page3 .image-text {
+    position: absolute;
+    top: 110%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    color: lightskyblue;
+    font-size: 30px;
+    font-weight: lighter;
+    text-align:center;
+    width: 100%;
+    margin: 0;
+}
+
+#clock {
+    font-size: 25px;
+    font-weight:100;
+    color:darkblue;
+    text-align: center;
+    font-family: monospace;
+}
+
+
+.top-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 0;
+    background-color: aliceblue;
+    z-index: 1000;
+    text-align: center
+}
+
+.top-menu a {
+    color: darkblue;
+    text-decoration: none;
+    font-size: 18px;
+    transition: opacity 0.4s ease;
+}
+
+.top-menu a:hover {
+    opacity: 0.4;
+}
+
+body {
+    padding-top: 70px;
+}
+.dorm-page {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.dorm-project {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    border: none;
+}
+.page2 .line1 {
+    font-family: "theodosia", sans-serif;
+    font-size: 100px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 5px;
+    animation-delay: 0s;
+}
+
+.page2 {
+    position: relative;
+    isolation: isolate;
+}
+
+.page2::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("sonder%20faces.png");
+    background-size: 80%;
+    background-position:center;
+    background-repeat: no-repeat;
+
+    opacity: 0.80;
+    z-index: -3;
+    pointer-events: none;
+}
+
+.page2 .line1 {
+  font-family: "railroad-gothic-atf", sans-serif;
+font-weight: 400;
+font-style: normal;
+}
+
+/* Sonder title */
+.page2 .line1 {
+    font-family: "felt-tip-senior", cursive;
+    font-size: 100px;
+    font-weight: 400;
+}
+
+/* Definition underneath Sonder */
+.page2 .line2,
+.page2 .line3 {
+    font-family: "semplicitapro", sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+/* Top navigation menu */
+.top-menu a {
+    font-family: "semplicitapro", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+body.page2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 70px;
+    box-sizing: border-box;
+}
+
+.page2 .text-link {
+    text-align: center;
+}
+
+.page2 .line1 {
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.page2 .line2,
+.page2 .line3 {
+    margin: 10px 0;
+}
+/* About page heading */
+.about-title {
+    font-family: "felt-tip-senior", cursive;
+    font-size: 65px;
+    font-weight: 400;
+    color: darkblue;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* About page paragraphs */
+.about-content p {
+    font-family: "semplicitapro", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Handwritten signature */
+.about-content .signature {
+    font-family: "felt-tip-senior", cursive;
+    font-size: 35px;
+    font-weight: 400;
+    color: darkblue;
+    text-align: right;
+    line-height: 1.2;
+    margin-top: 40px;
+}

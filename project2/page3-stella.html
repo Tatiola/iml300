@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Uncle Leo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="page3">
+
+    <h1>My Uncle Leo</h1>
+
+    <div class="story-container" onclick="revealNext(this)">
+
+        <img src="stella1.png" class="story-image" />
+
+        <p class="story-line">
+            my Furlough family lineage
+        </p>
+
+        <p class="story-line">
+            begins with two:
+        </p>
+
+        <p class="story-line">
+            Stella and Wilson Furlough
+        </p>
+
+    </div>
+
+    <a href="page4.html">continue</a>
+
+    <br />
+
+    <a href="page2.html">go back</a>
+
+    <script>
+        function revealNext(container) {
+
+            const image = container.querySelector(".story-image");
+            const lines = container.querySelectorAll(".story-line");
+
+            let current = Number(container.dataset.current || 0);
+
+            if (current === 0) {
+                image.style.display = "none";
+            }
+
+            if (current < lines.length) {
+                lines[current].classList.add("visible");
+                container.dataset.current = current + 1;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

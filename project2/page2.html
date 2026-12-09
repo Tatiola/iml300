@@ -1,13 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>Title</title>
-    </head>
-    <body>
-     <h1> Just like my curls defy gravity, each member of my lineage defied the norm and pushed our family towards greatness. </h1>
-     <a href="page3.html"> continue </a>
-    <br>
-    <a href="index.html">go back </a>
-    </body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Memories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page2">
+
+<h1 class="left-text">
+    Isn't it crazy how one life
+</h1>
+<h1 class="right-text">
+    can connect with so many different lives?
+</h1>
+    <div class="photo-stack" onclick="nextPhoto()">
+
+        <img id="behind-photo" src="photo2.png">
+
+        <img id="current-photo" src="photo1.png">
+
+    </div>
+
+
+
+    <script>
+
+        let photos = [
+            "photo1.png",
+            "photo2.png",
+            "photo3.png",
+            "photo4.png",
+            "photo5.png",
+            "photo6.png",
+            "photo7.png",
+            "photo8.png",
+            "photo9.png",
+            "photo10.png",
+            "photo11.png"
+        ];
+
+        let current = 0;
+        let flipping = false;
+
+        
+        function nextPhoto() {
+        
+
+            if (flipping) return;
+
+            if (current === photos.length - 1) {
+            window.location.href = "page3-stella.html";
+                return;
+            }
+
+            flipping = true;
+
+            let photo = document.getElementById("current-photo");
+            let behind = document.getElementById("behind-photo");
+
+            photo.classList.add("flip-away");
+
+            setTimeout(function() {
+
+                current++;
+
+                photo.src = photos[current];
+
+                photo.classList.remove("flip-away");
+
+                behind.src = photos[
+                    Math.min(current + 1, photos.length - 1)
+                ];
+
+                flipping = false;
+
+            }, 600);
+        }
+
+    </script>
+
+</body>
+
 </html>
+
