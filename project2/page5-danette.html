@@ -1,14 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+        
     <head>
         <meta charset="UTF-8" />
         <title>Title</title>
         <link rel="stylesheet" href="style.css" />
     </head>
-    <body class="sibling">
-     <h1> Me (and siblings)</h1>
+ 
 
-        <img src="all4siblings.jpeg">
+    
+<body class="page5" onclick="revealNext(document.querySelector('.story-container'))">
+<div class="story-container">
+    
+    <p class="story-line">and when mom left Texas to go to Stanford,</p>
+
+    <p class="story-line"></p>
+
+    <p class="story-line">she spent summers with our Uncle Leo</p>
+
+   
+
+
+
+</div>
+      <p id="timed-text">
+    <a href="page6-mom.html">
+        blessing her with a family even miles away from home
+    </a>
+</p>
+      <script>
+    function revealNext(container) {
+
+        const lines = container.querySelectorAll(".story-line");
+
+        let current = Number(container.dataset.current || 0);
+
+        for (let i = current; i < current + 1 && i < lines.length; i++) {
+            lines[i].classList.add("visible");
+        }
+
+        container.dataset.current = current + 2;
+
+        // After the second click
+        if (current === 2) {
+            setTimeout(function() {
+                document.getElementById("timed-text")
+                    .classList.add("visible");
+            }, 3000);
+        }
+    }
+</script>
+        
      <a href="page4.html"> continue </a>
     <br>
     <a href="index.html">go back </a>

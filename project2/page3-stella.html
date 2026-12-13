@@ -9,11 +9,11 @@
 
 <body class="page3">
 
-    <h1>My Uncle Leo</h1>
+
 
     <div class="story-container" onclick="revealNext(this)">
 
-        <img src="stella1.png" class="story-image" />
+    
 
         <p class="story-line">
             my Furlough family lineage
@@ -26,33 +26,56 @@
         <p class="story-line">
             Stella and Wilson Furlough
         </p>
+        
+        <p class="story-line second-group">
+   from Lousiana to Texas, they raised 10 children
+</p>
 
+<p class="story-line second-group">
+    years later they raised their grandchild, too:  
+
+        </p>
+
+<p class="story-line second-group next-page"
+   onclick="window.location.href='page4-leoLA.html'">
+    my Uncle Leo
+</p>
     </div>
 
-    <a href="page4.html">continue</a>
-
+<a href="page4-leoLA.html">continue</a>
     <br />
 
     <a href="page2.html">go back</a>
 
-    <script>
-        function revealNext(container) {
+   <script>
+    function revealNext(container) {
 
-            const image = container.querySelector(".story-image");
-            const lines = container.querySelectorAll(".story-line");
+        const lines = container.querySelectorAll(".story-line");
 
-            let current = Number(container.dataset.current || 0);
+        let current = Number(container.dataset.current || 0);
 
-            if (current === 0) {
-                image.style.display = "none";
+        if (current === 3) {
+
+            // Hide the first three lines
+            for (let i = 0; i < 3; i++) {
+                lines[i].style.display = "none";
             }
 
-            if (current < lines.length) {
-                lines[current].classList.add("visible");
-                container.dataset.current = current + 1;
+            // Make space for the next three lines
+            for (let i = 3; i < 6; i++) {
+                lines[i].style.display = "block";
             }
         }
-    </script>
+
+        // Reveal one line per click
+        if (current < lines.length) {
+            lines[current].classList.add("visible");
+            container.dataset.current = current + 1;
+        }
+
+        
+    }
+</script>
 
 </body>
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+        
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+ 
+
+    
+<body class="page6">
+
+    <div class="horizontal-scroll">
+
+        <div class="panorama">
+
+            <img src="landscape.png" class="panorama-image">
+
+           <p class="scroll-text text1">
+    but it's crazy, maybe if...
+</p>
+
+<p class="scroll-text text2">
+    mom never had family in California,<br>
+    she wouldn't have stayed at Stanford
+</p>
+
+<p class="scroll-text text3">
+    maybe she wouldn't have met my dad,<br>
+    wouldn't have had me
+</p>
+
+<p class="scroll-text text4">
+    maybe i wouldn't grow up knowing<br>
+    Uncle Leo's grandson, Ceyair
+</p>
+
+<p class="scroll-text text5">
+    and without Ceyair maybe I wouldn't have gotten<br>
+    confirmation that I wanted to be a filmmaker
+</p>
+
+<p class="scroll-text text6">
+    <a href="page7-dad.html" class="next-page">
+        and wouldn't have followed<br>
+        in his footsteps to USC
+    </a>
+</p>
+        </div>
+
+    </div>
+
+</body>
+<script>
+    const scrollArea = document.querySelector(".horizontal-scroll");
+
+    scrollArea.addEventListener("wheel", function(event) {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+            event.preventDefault();
+            scrollArea.scrollLeft += event.deltaY;
+        }
+    }, { passive: false });
+</script>
+</html>

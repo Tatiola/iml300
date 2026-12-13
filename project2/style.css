@@ -1,4 +1,9 @@
+<link rel="stylesheet" href="https://use.typekit.net/ulu2qyl.css">
 
+:root {
+    --text-color: #762E28;
+    --main-font: "powell", sans-serif;
+}
 
 body {
   background-color: floralwhite;
@@ -15,8 +20,7 @@ h1 {
     text-align: center;
  
   font-size: 15px;
-    color:rosybrown
-}
+color: var(--text-color);}
 img{
     width: 1200px;
     border-radius: 50px;
@@ -68,10 +72,12 @@ img{
 }
 /* OPENING PAGE */
 
+
 body.opening-page {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: antiquewhite;
 }
 
 
@@ -109,8 +115,7 @@ body.opening-page {
   font-size: 40px;
   font-weight: normal;
   font-family: Georgia, serif;
-  color: black;
-  z-index: 3;
+color: var(--text-color);  z-index: 3;
   pointer-events: none;
 }
 
@@ -193,8 +198,7 @@ body.page2 {
     position: fixed;
     bottom: 20px;
     left: 20px;
-    color: inherit;
-    text-decoration: none;
+color: var(--text-color);    text-decoration: none;
 }
 
 /* FADE IN */
@@ -309,7 +313,7 @@ body.page4 {
 }
 
 .page4 a {
-    color: inherit;
+color: lightyellow;    
     text-decoration: none;
     transition: opacity 0.8s ease;
 }
@@ -431,18 +435,582 @@ body.page4 {
     transform: rotate(0deg) scale(1.05);
 }
 .page3 .story-line.visible {
-    background: radial-gradient(
-        ellipse at center,
-        #faf0da,
-        #eee1c5,
-        #d5bd94
-    );
-
-    color: #594331;
-    font-family: Georgia, serif;
+    background: none;
+color: var(--text-color);    font-family: Georgia, serif;
     font-size: 26px;
-    padding: 25px;
+    padding: 0;
     width: 75%;
     margin: 20px auto;
-    box-shadow: 3px 5px 12px #00000025;
+    box-shadow: none;
+    border: none;
+    opacity: 1;
+}
+.page3 {
+    background-image: url("stella1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.page3 .story-container {
+    min-height: 60vh;
+    cursor: pointer;
+}
+
+.page3 .story-line {
+    opacity: 0;
+    transition: opacity 1s ease;
+color: var(--text-color);}
+
+.page3 .story-line.visible {
+    opacity: 1;
+}
+
+.page3 .story-line {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+.page3 .story-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+}
+ .page3 .story-line {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    width: 75%;
+    margin: 20px auto;
+    padding: 0;
+    transition: opacity 1s ease;
+}
+
+.page3 .story-line.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.page3 .story-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+}
+.page3 .story-line.second-group {
+    display: none;
+}
+.page3 .next-page.visible {
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.page3 .next-page.visible:hover {
+    color: #ffd445;
+}
+
+.page4 {
+    background-image: url("grandpa.JPG");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}
+.memory-photo {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+.memory-photo img {
+    width: 100%;
+    display: block;
+}
+
+.blur-layer {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+
+    mask-image: radial-gradient(
+        circle 200px at var(--x, -200px) var(--y, -200px),
+        transparent 50%,
+        black 100%
+    );
+}
+.page3 {
+    background-image: url("stella1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.page3 .blur-layer {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+    z-index: 0;
+
+    mask-image: radial-gradient(
+        circle 250px at var(--x, -300px) var(--y, -300px),
+        transparent 50%,
+        black 100%
+    );
+}
+
+.page3 .story-container,
+.page3 a {
+    position: relative;
+    z-index: 1;
+}
+.page4 .story-line {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 2;
+
+    background: none;
+    box-shadow: none;
+color: lightyellow;    
+    font-size: 26px;
+    text-align: center;
+}
+.page4 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.page4 .text-reveal {
+    position: relative;
+    z-index: 2;
+    filter: blur(10px);
+    transition: filter 0.8s ease;
+    text-align: center;
+}
+
+.page4 .text-reveal:hover {
+    filter: blur(0px);
+}
+
+.page4 .story-line {
+    opacity: 1;
+    visibility: visible;
+    display: block;
+    background: none;
+    box-shadow: none;
+color: lightyellow;    
+    font-size: 26px;
+}
+.page4 .next-page {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.page4 .next-page:hover {
+    color: #ffd445;
+}
+.page4 .text-reveal {
+    width: 90%;
+    max-width: none;
+}
+
+.page4 .story-line {
+    width: 100%;
+    max-width: none;
+    text-align: center;
+}
+.page5 {
+   background-image: linear-gradient(
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.4)
+), url("momgrad.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+}
+.page5 .story-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    cursor: pointer;
+}
+
+.page5 .story-line {
+    display: block;
+    opacity: 0;
+    transition: opacity 1s ease;
+color: var(--text-color);    font-family: Georgia, serif;
+    font-size: 26px;
+    text-align: center;
+    background: none;
+    box-shadow: none;
+    margin: 10px auto;
+    width: 90%;
+}
+
+.page5 .story-line.visible {
+    opacity: 1;
+    visibility: visible;
+}
+.page5 .story-container {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    width: 32%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.page5 .story-line {
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+color: var(--text-color);    margin: 10px 0;
+}
+.page5 #timed-text {
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+    width: 30%;
+
+color: var(--text-color);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    text-align: center;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.page5 #timed-text.visible {
+    opacity: 1;
+}
+.page5 #timed-text a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.page5 #timed-text a:hover {
+    color: #ffd445;
+}
+.page6 .panorama-image {
+    height: 100vh;
+    width: auto;
+    max-width: none;
+    display: block;
+}
+
+.page6 .panorama {
+    width: max-content;
+    height: 100vh;
+}
+
+.page6 .horizontal-scroll {
+    width: 100vw;
+    height: 100vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.page6 .panorama {
+    position: relative;
+}
+
+.page6 .scroll-text {
+    position: absolute;
+    z-index: 10;
+   color: var(--text-color);
+    font-size: 26px;
+    font-family: Georgia, serif;
+    text-shadow: none;
+    opacity: 1;
+}
+
+.page6 .text1 {
+    left: 2%;
+    top: 25%;
+}
+
+.page6 .text2 {
+    left: 12%;
+    top: 65%;
+}
+
+.page6 .text3 {
+    left: 22%;
+    top: 25%;
+}
+
+.page6 .text4 {
+    left: 32%;
+    top: 65%;
+}
+
+.page6 .text5 {
+    left: 42%;
+    top: 25%;
+}
+
+.page6 .text6 {
+    left: 52%;
+    top: 65%;
+}
+.page6 .scroll-text {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+.page6 .text1 {
+    left: 2%;
+    top: 25%;
+}
+
+.page6 .text2 {
+    left: 18%;
+    top: 65%;
+}
+
+.page6 .text3 {
+    left: 34%;
+    top: 25%;
+}
+
+.page6 .text4 {
+    left: 50%;
+    top: 65%;
+}
+
+.page6 .text5 {
+    left: 66%;
+    top: 25%;
+}
+
+.page6 .text6 {
+    left: 82%;
+    top: 65%;
+}
+
+.page6 {
+    background-image: url("yellow%20ombre.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.page6 .panorama-image {
+    position: relative;
+    z-index: 1;
+}
+
+.page6 .scroll-text {
+    position: absolute;
+    z-index: 2;
+}
+
+.page6 .text6 {
+    z-index: 20;
+    pointer-events: auto;
+}
+
+.page6 .text6 a {
+   color: var(--text-color);
+    text-decoration: none;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: color 0.5s ease;
+}
+
+.page6 .text6 a:hover {
+    color: #ffd445;
+}
+
+.page7 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f5efe4;
+}
+
+.page7 .final-image {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 50%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    margin: 0;
+}
+.page7 .final-image {
+    animation: finalFade 7s ease forwards;
+}
+
+@keyframes finalFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.page7 .final-image {
+    animation: leoFade 10s ease forwards;
+}
+
+@keyframes leoFade {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.page7 .final-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--text-color);
+
+    opacity: 0;
+    animation: messageFade 5s ease 5s forwards;
+}
+
+@keyframes messageFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+.page7 .restart-link {
+    display: block;
+    width: fit-content;
+    margin: 40px auto 0;
+    font-size: 14px;
+    font-family: Georgia, serif;
+  color: var(--text-color);
+    text-decoration: none;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    animation: restartFade 2s ease 12s forwards;
+    transition: color 0.4s ease;
+}
+
+.page7 .restart-link:hover {
+    color: #ffd445;
+    text-decoration: underline;
+}
+
+@keyframes restartFade {
+    from {
+        opacity: 0;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+.page2 {
+    background-color: #e3bfc1;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+a,
+.left-text,
+.right-text,
+.story-line,
+.scroll-text,
+.final-message,
+#timed-text,
+.restart-link {
+    color: var(--text-color);
+}
+
+.page4,
+.page5 {
+    --text-color: #FFFACD;
+}
+
+.page4 .story-line,
+.page4 .story-line.visible,
+.page4 a,
+.page5 .story-line,
+.page5 .story-line.visible,
+.page5 #timed-text,
+.page5 #timed-text a {
+    color: var(--text-color);
+}
+
+.page4 .next-page:hover,
+.page5 #timed-text a:hover {
+    color: #ffd445;
+}
+
+body,
+body * {
+    font-family: var(--main-font) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
 }

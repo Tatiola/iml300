@@ -8,54 +8,75 @@
 </head>
 
 <body class="page4">
+    
+      <div class="text-reveal">
 
-    <h1>
-        We trace our entire FURLOUGH family lineage to two people
-    </h1>
+    <p class="story-line">
+        technically he wasn't my uncle though,
+    </p>
 
-    <div class="story-container" onclick="revealNext(this)">
+    <p class="story-line">
+        he was actually cousins with my Grandpa.
+    </p>
 
-        <img src="stella1.png" class="story-image" />
+    <p class="story-line">
+         
+    </p>
 
-        <p class="story-line">
-            Your first line of text.
-        </p>
+    <p class="story-line">
+        they grew up close in Texas,
+    </p>
 
-        <p class="story-line">
-            Your second line of text.
-        </p>
+    <p class="story-line">
+        until Uncle Leo 
+        <a href="page5-danette.html" class="next-page">
+            moved to LA
+        </a>
+    </p>
 
-        <p class="story-line">
-            Your third line of text.
-        </p>
+</div>
+        
 
-    </div>
-
-    <a href="page5.html">continue</a>
-
-    <br>
-
-    <a href="page3.html">go back</a>
-
+    <div class="blur-layer"></div>
+    
     <script>
-        function revealNext(container) {
+        
+        document.addEventListener("mousemove", function(event) {
 
-            const image = container.querySelector(".story-image");
-            const lines = container.querySelectorAll(".story-line");
+    document.body.style.setProperty("--x", event.clientX + "px");
 
-            let current = Number(container.dataset.current || 0);
+    document.body.style.setProperty("--y", event.clientY + "px");
 
-            if (current === 0) {
-                image.style.display = "none";
-            }
+});
 
-            if (current < lines.length) {
-                lines[current].classList.add("visible");
-                container.dataset.current = current + 1;
-            }
-        }
-    </script>
+document.addEventListener("mouseleave", function() {
+
+    document.body.style.setProperty("--x", "-300px");
+
+    document.body.style.setProperty("--y", "-300px");
+
+});
+        
+    const photo = document.querySelector(".memory-photo");
+
+    photo.addEventListener("mousemove", function(event) {
+
+        const rect = photo.getBoundingClientRect();
+
+        photo.style.setProperty("--x", 
+            (event.clientX - rect.left) + "px");
+
+        photo.style.setProperty("--y", 
+            (event.clientY - rect.top) + "px");
+    });
+
+    photo.addEventListener("mouseleave", function() {
+        photo.style.setProperty("--x", "-200px");
+        photo.style.setProperty("--y", "-200px");
+    });
+</script>
 
 </body>
+
 
 </html>
