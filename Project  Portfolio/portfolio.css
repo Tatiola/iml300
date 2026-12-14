@@ -1,0 +1,235 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+    --pink: #EF2169;
+    --blue: #2345C7;
+    --yellow: #FFF8B5;
+    --black: #191919;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    background: var(--black);
+    color: var(--yellow);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    font-family: "Anton", sans-serif;
+    font-weight: normal;
+}
+
+
+/* OPENING PAGE */
+
+.opening {
+    min-height: 100vh;
+    background: var(--pink);
+    color: var(--black);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.opening h1 {
+    font-size: 29vw;
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin: 20px 0;
+    width: 100%;
+
+    background-image: url("bw.jpg");
+    background-size: cover;
+    background-position: center;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.opening h2 {
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.opening a {
+    margin-top: 40px;
+}
+
+.opening a:hover {
+    color: var(--yellow);
+}
+
+
+/* THREE PAGE OPTIONS */
+
+#menu {
+    padding: 60px 8%;
+}
+
+.menu-link {
+    display: block;
+    padding: 40px;
+    margin-bottom: 20px;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(30px, 6vw, 85px);
+    transition: transform 0.3s ease;
+}
+
+.menu-link:nth-child(1) {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.menu-link:nth-child(2) {
+    background: var(--blue);
+    color: var(--yellow);
+}
+
+.menu-link:nth-child(3) {
+    background: var(--pink);
+    color: var(--black);
+}
+
+.menu-link:hover {
+    transform: translateX(10px);
+}
+
+.small-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+
+/* INDIVIDUAL PAGE COLORS */
+
+.projects-page {
+    background: var(--blue);
+    color: var(--yellow);
+}
+
+.exercises-page {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.vibe-page {
+    background: var(--pink);
+    color: var(--black);
+}
+
+
+/* PAGE HEADINGS */
+
+.page-title {
+    font-size: clamp(60px, 12vw, 160px);
+    line-height: 1;
+    margin: 40px 7%;
+}
+
+.back {
+    display: inline-block;
+    margin: 30px 7%;
+    font-size: 18px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+
+/* CLICKABLE PROJECT PREVIEWS */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    padding: 40px 7%;
+}
+
+.card {
+    border-top: 2px solid currentColor;
+    padding-top: 15px;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card img:hover {
+    transform: scale(1.04);
+    cursor: pointer;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.card a:hover h2 {
+    text-decoration: underline;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* REFLECTION */
+
+.reflection {
+    padding: 60px 7%;
+    max-width: 1000px;
+}
+
+.reflection h2 {
+    font-family: "Anton", sans-serif;
+    font-size: 50px;
+    font-weight: normal;
+}
+
+.reflection p {
+    line-height: 1.7;
+}
+
+
+/* MOBILE SCREENS */
+
+@media (max-width: 800px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-link {
+        padding: 25px;
+    }
+}
